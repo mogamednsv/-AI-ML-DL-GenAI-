@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسلسل الهيكلي للذكاء الاصطناعي | AI, ML, DL, GenAI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        aiDark: '#050814',
+                        aiCard: '#0B1124',
+                        neonBlue: '#3B82F6',
+                        neonCyan: '#06B6D4',
+                        neonPurple: '#8B5CF6',
+                        neonPink: '#EC4899'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050814;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Grid */
+        .bg-grid {
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            background: rgba(11, 17, 36, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+        }
+
+        /* Neon Glows */
+        .neon-text-gradient {
+            background: linear-gradient(to left, #22D3EE, #60A5FA, #A78BFA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-ring {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.25), inset 0 0 25px rgba(139, 92, 246, 0.15);
+        }
+
+        /* Nested Circles Diagram Styles */
+        .layer-circle {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .layer-circle:hover {
+            filter: brightness(1.2);
+            transform: scale(1.015);
+        }
+
+        .layer-active {
+            box-shadow: 0 0 30px currentColor !important;
+            border-width: 3px !important;
+        }
+    </style>
+</head>
+<body class="bg-grid selection:bg-purple-500/30 selection:text-cyan-200">
+
+    <!-- ========================================== -->
+    <!-- STICKY NAVBAR                              -->
+    <!-- ========================================== -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-aiDark/85 backdrop-blur-md border-b border-purple-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#cover" class="flex items-center gap-2 font-extrabold text-base sm:text-lg neon-text-gradient">
+                    <i class="fa-solid fa-brain text-cyan-400"></i>
+                    <span>AI ⟶ ML ⟶ DL ⟶ GenAI</span>
+                </a>
+                <div class="flex items-center gap-2 sm:gap-5 text-xs sm:text-sm font-bold overflow-x-auto py-1">
+                    <a href="#cover" class="text-slate-300 hover:text-cyan-400 whitespace-nowrap transition">الغلاف</a>
+                    <a href="#diagram" class="text-slate-300 hover:text-cyan-400 whitespace-nowrap transition">المخطط الهيكلي</a>
+                    <a href="#comparison" class="text-slate-300 hover:text-cyan-400 whitespace-nowrap transition">المقارنة</a>
+                    <a href="#classifier" class="text-slate-300 hover:text-cyan-400 whitespace-nowrap transition">أمثلة تفاعلية</a>
+                    <a href="#quiz" class="px-3 py-1.5 rounded-full bg-gradient-to-l from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 text-cyan-300 hover:from-cyan-500 hover:to-purple-500 hover:text-slate-950 whitespace-nowrap transition">اختبار سريع</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- 1. OFFICIAL COVER PAGE                     -->
+    <!-- ========================================== -->
+    <header id="cover" class="min-h-screen flex items-center justify-center relative pt-24 pb-16 px-4 overflow-hidden">
+        <!-- Decorative Ambient Orbs -->
+        <div class="absolute top-24 right-10 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-16 left-10 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl w-full mx-auto text-center relative z-10">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-14 border-cyan-500/30 glow-ring">
+                
+                <!-- Official Ministry & School Header -->
+                <div class="mb-8 space-y-2 border-b border-slate-700/70 pb-6">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 text-cyan-300 text-3xl mb-3 shadow-lg">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-cyan-300">
+                        وزارة التربية والتعليم والتعليم العالي
+                    </h2>
+                    <h3 class="text-lg sm:text-xl font-bold text-slate-200">
+                        مدرسة عمر بن الخطاب
+                    </h3>
+                    <div class="pt-1">
+                        <span class="inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-bold bg-purple-500/15 text-purple-300 border border-purple-400/30">
+                            مادة البرمجة والذكاء الاصطناعي
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Research Main Title -->
+                <div class="my-8 sm:my-10">
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-4">
+                        التسلسل الهيكلي للذكاء الاصطناعي
+                    </h1>
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-base sm:text-2xl font-extrabold neon-text-gradient bg-slate-900/70 px-6 py-2.5 rounded-2xl border border-slate-700/80" dir="ltr">
+                        <span>AI</span>
+                        <i class="fa-solid fa-arrow-right-long text-cyan-400 text-sm sm:text-lg"></i>
+                        <span>ML</span>
+                        <i class="fa-solid fa-arrow-right-long text-blue-400 text-sm sm:text-lg"></i>
+                        <span>DL</span>
+                        <i class="fa-solid fa-arrow-right-long text-purple-400 text-sm sm:text-lg"></i>
+                        <span>GenAI</span>
+                    </div>
+                </div>
+
+                <!-- Students & Supervisor Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-right my-8">
+                    <!-- Students Cards -->
+                    <div class="bg-slate-900/75 border border-slate-700/70 rounded-2xl p-5">
+                        <h4 class="text-cyan-400 font-bold text-base sm:text-lg mb-3 flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <i class="fa-solid fa-users"></i>
+                            إعداد الطلاب:
+                        </h4>
+                        <div class="grid grid-cols-1 gap-2 text-slate-200 font-bold text-sm sm:text-base">
+                            <div class="flex items-center gap-3 bg-slate-800/50 rounded-xl px-3 py-2 border border-slate-700/50">
+                                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 text-xs flex items-center justify-center font-extrabold">1</span>
+                                <span>محمد وليد</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-slate-800/50 rounded-xl px-3 py-2 border border-slate-700/50">
+                                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 text-xs flex items-center justify-center font-extrabold">2</span>
+                                <span>عبدالله محمد عبد السميع</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-slate-800/50 rounded-xl px-3 py-2 border border-slate-700/50">
+                                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 text-xs flex items-center justify-center font-extrabold">3</span>
+                                <span>أنس أحمد</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-slate-800/50 rounded-xl px-3 py-2 border border-slate-700/50">
+                                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 text-xs flex items-center justify-center font-extrabold">4</span>
+                                <span>فارس أشرف خيري</span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-slate-800/50 rounded-xl px-3 py-2 border border-slate-700/50">
+                                <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 text-xs flex items-center justify-center font-extrabold">5</span>
+                                <span>علي محمد علي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Supervisor Card -->
+                    <div class="bg-slate-900/75 border border-slate-700/70 rounded-2xl p-6 flex flex-col justify-center items-center text-center">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-500/20 to-blue-500/20 border border-purple-400/40 flex items-center justify-center text-purple-300 text-2xl mb-3">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h4 class="text-purple-300 font-semibold text-sm sm:text-base mb-1">
+                            تحت إشراف الأستاذة:
+                        </h4>
+                        <p class="text-3xl font-black text-white mt-1">
+                            مي ربيع
+                        </p>
+                        <p class="text-xs text-slate-400 mt-3 bg-slate-800/60 px-4 py-1.5 rounded-full border border-slate-700/50">
+                            مشروع بحث تفاعلي — 2026
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="mt-8">
+                    <a href="#diagram" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-l from-cyan-500 via-blue-500 to-purple-600 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-purple-500/25 hover:shadow-cyan-400/40 hover:scale-[1.03] transition-all duration-300">
+                        <span>ابدأ استكشاف البحث</span>
+                        <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- 2. INTERACTIVE NESTED CIRCLES DIAGRAM      -->
+    <!-- ========================================== -->
+    <section id="diagram" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-cyan-400 font-bold text-sm tracking-wider">المخطط الهيكلي التفاعلي</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">كيف يحتوي كل مفهوم على الذي يليه؟</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+                اضغط على أي دائرة (طبقة) من الدوائر المتداخلة أدناه لاستعراض شرحها التفصيلي وتطبيقاتها العملية.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Nested Circles Container -->
+            <div class="lg:col-span-6 flex items-center justify-center">
+                <div class="relative w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] flex items-center justify-center">
+                    
+                    <!-- Layer 1: AI (Outer) -->
+                    <button id="circle-ai" onclick="selectLayer('ai')" class="layer-circle w-full h-full rounded-full border-2 border-cyan-400/80 bg-cyan-500/10 flex flex-col items-center justify-start pt-4 sm:pt-7 text-cyan-300 relative layer-active">
+                        <span class="font-black text-sm sm:text-lg tracking-wide">AI</span>
+                        <span class="text-[10px] sm:text-xs font-bold opacity-90">الذكاء الاصطناعي</span>
+                    </button>
+
+                    <!-- Layer 2: ML -->
+                    <button id="circle-ml" onclick="selectLayer('ml')" class="layer-circle absolute w-[76%] h-[76%] rounded-full border-2 border-blue-400/80 bg-blue-500/15 flex flex-col items-center justify-start pt-4 sm:pt-6 text-blue-300 top-[18%]">
+                        <span class="font-black text-sm sm:text-lg tracking-wide">ML</span>
+                        <span class="text-[10px] sm:text-xs font-bold opacity-90">تعلم الآلة</span>
+                    </button>
+
+                    <!-- Layer 3: DL -->
+                    <button id="circle-dl" onclick="selectLayer('dl')" class="layer-circle absolute w-[52%] h-[52%] rounded-full border-2 border-purple-400/80 bg-purple-500/20 flex flex-col items-center justify-start pt-3 sm:pt-5 text-purple-300 top-[35%]">
+                        <span class="font-black text-sm sm:text-lg tracking-wide">DL</span>
+                        <span class="text-[10px] sm:text-xs font-bold opacity-90">التعلم العميق</span>
+                    </button>
+
+                    <!-- Layer 4: GenAI (Inner) -->
+                    <button id="circle-genai" onclick="selectLayer('genai')" class="layer-circle absolute w-[29%] h-[29%] rounded-full border-2 border-pink-400/90 bg-gradient-to-br from-pink-500/30 to-purple-600/30 flex flex-col items-center justify-center text-pink-200 top-[53%] shadow-lg">
+                        <span class="font-black text-xs sm:text-base">GenAI</span>
+                        <span class="text-[9px] sm:text-[10px] font-bold text-center leading-tight">التوليدي</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Layer Detail Info Card -->
+            <div class="lg:col-span-6">
+                <div id="layerInfoCard" class="glass-card rounded-3xl p-6 sm:p-8 border-cyan-500/40 transition-all duration-300">
+                    <div class="flex items-center justify-between flex-wrap gap-3 mb-5 pb-4 border-b border-slate-800">
+                        <div class="flex items-center gap-3">
+                            <div id="layerIcon" class="w-12 h-12 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <div>
+                                <h3 id="layerTitle" class="text-xl sm:text-2xl font-black text-white">الذكاء الاصطناعي (AI)</h3>
+                                <p id="layerSubtitle" class="text-xs sm:text-sm font-semibold text-cyan-400">Artificial Intelligence — الطبقة الخارجية</p>
+                            </div>
+                        </div>
+                        <span id="layerBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">المظلة الكبرى</span>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-300 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-book-open text-cyan-400"></i> التعريف:
+                            </h4>
+                            <p id="layerDef" class="text-slate-300 text-sm sm:text-base leading-relaxed bg-slate-900/60 p-4 rounded-2xl border border-slate-800"></p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-300 mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-gears text-blue-400"></i> كيف يعمل؟
+                            </h4>
+                            <p id="layerHow" class="text-slate-300 text-sm sm:text-base leading-relaxed bg-slate-900/60 p-4 rounded-2xl border border-slate-800"></p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-300 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-purple-400"></i> أشهر التطبيقات والأمثلة:
+                            </h4>
+                            <div id="layerExamples" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. INTERACTIVE COMPARISON TABLE            -->
+    <!-- ========================================== -->
+    <section id="comparison" class="py-20 px-4 bg-slate-950/50 border-y border-slate-800/70">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-purple-400 font-bold text-sm tracking-wider">مقارنة شاملة</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">الفرق بين AI و ML و DL و GenAI</h2>
+                <div class="w-24 h-1 bg-gradient-to-l from-cyan-400 via-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="glass-card rounded-3xl overflow-hidden border-slate-700/70">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse min-w-[780px]">
+                        <thead>
+                            <tr class="bg-slate-900/90 text-white border-b border-slate-700">
+                                <th class="p-4 sm:p-5 font-extrabold text-sm sm:text-base w-[16%]">المعيار</th>
+                                <th class="p-4 sm:p-5 font-extrabold text-sm sm:text-base text-cyan-400 w-[21%]">AI (الذكاء الاصطناعي)</th>
+                                <th class="p-4 sm:p-5 font-extrabold text-sm sm:text-base text-blue-400 w-[21%]">ML (تعلم الآلة)</th>
+                                <th class="p-4 sm:p-5 font-extrabold text-sm sm:text-base text-purple-400 w-[21%]">DL (التعلم العميق)</th>
+                                <th class="p-4 sm:p-5 font-extrabold text-sm sm:text-base text-pink-400 w-[21%]">GenAI (التوليدي)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm text-slate-300">
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-white bg-slate-900/40">التعريف المبسط</td>
+                                <td class="p-4">محاكاة الذكاء البشري في الآلات لأداء مهام ذكية.</td>
+                                <td class="p-4">تدريب الآلة للتعلم من البيانات دون برمجة صريحة لكل قاعدة.</td>
+                                <td class="p-4">استخدام شبكات عصبية عميقة متعددة الطبقات لاكتشاف الأنماط المعقدة.</td>
+                                <td class="p-4">أنظمة تتعلم الأنماط لإنشاء محتوى جديد كلياً (نصوص، صور، صوت).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-white bg-slate-900/40">طريقة العمل</td>
+                                <td class="p-4">قواعد منطقية (If-Then) أو خوارزميات بحث وتعلم.</td>
+                                <td class="p-4">خوارزميات إحصائية تتدرب على بيانات مصنفة أو غير مصنفة.</td>
+                                <td class="p-4">طبقات متتالية من العصبونات الاصطناعية تعالج البيانات تلقائياً.</td>
+                                <td class="p-4">نماذج ضخمة (LLMs / Diffusion) تتوقع وتولّد عناصر جديدة.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-white bg-slate-900/40">حجم البيانات المطلوب</td>
+                                <td class="p-4">لا يحتاج بيانات بالضرورة (في الأنظمة القائمة على القواعد).</td>
+                                <td class="p-4">متوسط إلى كبير (آلاف السجلات).</td>
+                                <td class="p-4">كبير جداً (ملايين الصور أو النصوص).</td>
+                                <td class="p-4">هائل جداً (مليارات الصفحات والملفات).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-white bg-slate-900/40">القوة الحاسوبية</td>
+                                <td class="p-4">منخفضة إلى متوسطة (CPU عادي غالباً).</td>
+                                <td class="p-4">متوسطة (CPU جيد أو GPU بسيط).</td>
+                                <td class="p-4">عالية جداً (بطاقات GPU متقدمة).</td>
+                                <td class="p-4">فائقة (مراكز بيانات ضخمة وآلاف GPUs).</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-white bg-slate-900/40">نوع المخرجات</td>
+                                <td class="p-4">قرار، حركة، أو استجابة ذكية.</td>
+                                <td class="p-4">تنبؤ، تصنيف، أو توصية.</td>
+                                <td class="p-4">تمييز دقيق للصور، الأصوات، أو الأنماط.</td>
+                                <td class="p-4">مقالات، صور، أكواد برمجية، فيديوهات.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/40 transition">
+                                <td class="p-4 font-bold text-white bg-slate-900/40">مثال مشهور</td>
+                                <td class="p-4"><span class="text-cyan-300 font-bold">Deep Blue</span> (بطل الشطرنج).</td>
+                                <td class="p-4"><span class="text-blue-300 font-bold">فلتر البريد العشوائي</span> وتوصيات Netflix.</td>
+                                <td class="p-4"><span class="text-purple-300 font-bold">التعرف على الوجوه</span> والقيادة الذاتية.</td>
+                                <td class="p-4"><span class="text-pink-300 font-bold">ChatGPT</span> و Gemini و Midjourney.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. INTERACTIVE CLASSIFIER MINI-GAME        -->
+    <!-- ========================================== -->
+    <section id="classifier" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-cyan-400 font-bold text-sm tracking-wider">نشاط تفاعلي</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">صنّف المثال بنفسك!</h2>
+            <p class="text-slate-400 max-w-2xl mx-auto mt-3 text-sm sm:text-base">
+                اقرأ كل مثال واقعي أدناه واختر التصنيف الأدق له (AI أو ML أو DL أو GenAI) لتعرف الإجابة والسبب فوراً.
+            </p>
+        </div>
+
+        <div id="classifierGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated dynamically by JS -->
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. INTERACTIVE QUIZ                        -->
+    <!-- ========================================== -->
+    <section id="quiz" class="py-20 px-4 bg-slate-950/50 border-y border-slate-800/70">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-pink-400 font-bold text-sm tracking-wider">تقييم الفهم</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">اختبار تفاعلي سريع</h2>
+                <p class="text-slate-400 mt-2 text-sm sm:text-base">5 أسئلة اختيار من متعدد حول التسلسل الهيكلي للذكاء الاصطناعي.</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border-purple-500/30">
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-800">
+                    <span id="quizProgress" class="text-sm font-bold text-cyan-400">السؤال 1 من 5</span>
+                    <span id="quizScoreBadge" class="px-3 py-1 rounded-full bg-slate-800 text-slate-200 text-xs font-bold">النتيجة: 0 / 5</span>
+                </div>
+
+                <div id="quizContent">
+                    <h3 id="questionText" class="text-lg sm:text-xl font-bold text-white mb-6 leading-relaxed"></h3>
+                    <div id="optionsContainer" class="space-y-3"></div>
+                    <div id="feedbackBox" class="hidden mt-5 p-4 rounded-2xl text-sm font-semibold"></div>
+                    <button id="nextBtn" onclick="nextQuestion()" class="hidden mt-6 w-full sm:w-auto px-8 py-3 rounded-xl bg-gradient-to-l from-cyan-500 to-purple-600 text-white font-extrabold hover:opacity-90 transition">
+                        السؤال التالي <i class="fa-solid fa-arrow-left mr-2"></i>
+                    </button>
+                </div>
+
+                <!-- Quiz Final Result -->
+                <div id="quizResult" class="hidden text-center py-6">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 text-cyan-300 text-4xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-white mb-2">أحسنت! انتهى الاختبار</h3>
+                    <p id="finalScoreText" class="text-lg text-cyan-300 font-bold mb-6"></p>
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-slate-800 border border-cyan-500/40 text-cyan-300 font-bold hover:bg-cyan-500 hover:text-slate-950 transition">
+                        <i class="fa-solid fa-rotate-right ml-2"></i> إعادة الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. FOOTER                                  -->
+    <!-- ========================================== -->
+    <footer class="py-10 px-4 bg-aiDark border-t border-slate-800/80">
+        <div class="max-w-5xl mx-auto text-center space-y-3">
+            <div class="flex items-center justify-center gap-2 text-cyan-400 font-bold text-base sm:text-lg">
+                <i class="fa-solid fa-school"></i>
+                <span>مدرسة عمر بن الخطاب</span>
+            </div>
+            <p class="text-slate-300 text-sm">
+                مادة <span class="text-purple-300 font-bold">البرمجة والذكاء الاصطناعي</span> — تحت إشراف الأستاذة <span class="text-cyan-300 font-bold">مي ربيع</span>
+            </p>
+            <p class="text-slate-500 text-xs pt-2">
+                بحث تفاعلي: التسلسل الهيكلي للذكاء الاصطناعي (AI, ML, DL, GenAI) © 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        // 1. Nested Circles Diagram Data & Logic
+        const layersData = {
+            ai: {
+                title: "الذكاء الاصطناعي (AI)",
+                subtitle: "Artificial Intelligence — الطبقة الخارجية",
+                badge: "المظلة الكبرى",
+                icon: "fa-solid fa-robot",
+                colorClass: "cyan",
+                borderColor: "border-cyan-500/40",
+                def: "هو المجال الأوسع في علوم الحاسب، ويهدف إلى إنشاء أنظمة وبرمجيات قادرة على أداء مهام تتطلب عادةً ذكاءً بشرياً، مثل التفكير، التخطيط، الفهم، وحل المشكلات.",
+                how: "يمكن أن يعمل بقواعد مبرمجة مسبقاً (If-Then) كما في برامج الشطرنج القديمة، أو باستخدام تقنيات التعلم الحديثة لاكتشاف الحلول بنفسه.",
+                examples: ["برامج الشطرنج التقليدية", "المساعدات الصوتية (Siri)", "الأنظمة الخبيرة في الطب", "شخصيات الألعاب الذكية"]
+            },
+            ml: {
+                title: "تعلم الآلة (ML)",
+                subtitle: "Machine Learning — الطبقة الثانية",
+                badge: "فرع من AI",
+                icon: "fa-solid fa-chart-line",
+                colorClass: "blue",
+                borderColor: "border-blue-500/40",
+                def: "هو فرع أساسي من الذكاء الاصطناعي يركز على تطوير خوارزميات تُمكّن الحاسوب من التعلم والتحسن تلقائياً من خلال البيانات والتجربة، دون برمجته بشكل صريح لكل حالة.",
+                how: "يتم تزويد النموذج ببيانات سابقة (مثل رسائل بريد مزعجة وعادية) ليتعرف على الأنماط الإحصائية ويطبقها في التنبؤ ببيانات جديدة.",
+                examples: ["فلتر البريد العشوائي (Spam)", "توصيات الأفلام في Netflix", "اكتشاف الاحتيال البنكي", "توقع أسعار العقارات"]
+            },
+            dl: {
+                title: "التعلم العميق (DL)",
+                subtitle: "Deep Learning — الطبقة الثالثة",
+                badge: "فرع من ML",
+                icon: "fa-solid fa-network-wired",
+                colorClass: "purple",
+                borderColor: "border-purple-500/40",
+                def: "هو جزء متقدم من تعلم الآلة يعتمد على «الشبكات العصبية الاصطناعية العميقة» المستوحاة من طريقة عمل خلايا الدماغ البشري لمعالجة كميات ضخمة من البيانات.",
+                how: "تُمرَّر البيانات عبر عشرات أو مئات الطبقات المتتالية؛ كل طبقة تستخرج خصائص أدق (مثل الحواف، ثم الأشكال، ثم ملامح الوجه الكاملة).",
+                examples: ["التعرف على الوجوه في الصور", "السيارات ذاتية القيادة", "الترجمة الصوتية الفورية", "تشخيص الأشعة الطبية"]
+            },
+            genai: {
+                title: "الذكاء الاصطناعي التوليدي (GenAI)",
+                subtitle: "Generative AI — الطبقة الداخلية",
+                badge: "فرع من DL",
+                icon: "fa-solid fa-wand-magic-sparkles",
+                colorClass: "pink",
+                borderColor: "border-pink-500/40",
+                def: "هو أحدث فروع التعلم العميق، ولا يكتفي بتحليل أو تصنيف البيانات الموجودة، بل يمتلك القدرة على إنشاء وتوليد محتوى جديد وأصلي تماماً.",
+                how: "يتدرب على مليارات النصوص والصور باستخدام نماذج ضخمة (مثل المحولات Transformers ونماذج الانتشار Diffusion) لتوقع وتكوين محتوى إبداعي جديد.",
+                examples: ["ChatGPT و Gemini", "توليد الصور (Midjourney)", "إنشاء الأكواد البرمجية", "توليد الصوت والفيديو"]
+            }
+        };
+
+        function selectLayer(key) {
+            const data = layersData[key];
+            // Remove active class from all circles
+            ['ai', 'ml', 'dl', 'genai'].forEach(k => {
+                document.getElementById(`circle-${k}`).classList.remove('layer-active');
+            });
+            // Add active class to selected circle
+            document.getElementById(`circle-${key}`).classList.add('layer-active');
+
+            // Update card content
+            document.getElementById('layerTitle').textContent = data.title;
+            document.getElementById('layerSubtitle').textContent = data.subtitle;
+            document.getElementById('layerBadge').textContent = data.badge;
+            document.getElementById('layerDef').textContent = data.def;
+            document.getElementById('layerHow').textContent = data.how;
+
+            const iconEl = document.getElementById('layerIcon');
+            iconEl.innerHTML = `<i class="${data.icon}"></i>`;
+            iconEl.className = `w-12 h-12 rounded-2xl bg-${data.colorClass}-500/20 text-${data.colorClass}-400 flex items-center justify-center text-2xl`;
+
+            document.getElementById('layerSubtitle').className = `text-xs sm:text-sm font-semibold text-${data.colorClass}-400`;
+            document.getElementById('layerBadge').className = `px-3 py-1 rounded-full text-xs font-bold bg-${data.colorClass}-500/15 text-${data.colorClass}-300 border border-${data.colorClass}-400/30`;
+
+            const examplesDiv = document.getElementById('layerExamples');
+            examplesDiv.innerHTML = data.examples.map(ex => 
+                `<span class="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 text-xs font-bold">${ex}</span>`
+            ).join('');
+        }
+
+        // Initialize with AI selected
+        selectLayer('ai');
+
+        // 2. Interactive Classifier Mini-Game
+        const classifierItems = [
+            {
+                text: "برنامج شطرنج تقليدي يعتمد على قواعد مبرمجة مسبقاً",
+                answer: "AI",
+                reason: "لأنه يعتمد على قواعد منطقية مبرمجة (If-Then) لمحاكاة الذكاء دون أن يتعلم من البيانات."
+            },
+            {
+                text: "نظام توصية الأفلام في Netflix بناءً على مشاهداتك السابقة",
+                answer: "ML",
+                reason: "لأنه يستخدم خوارزميات تعلم الآلة لتحليل سلوك المستخدم والتنبؤ بما سيعجبه."
+            },
+            {
+                text: "التعرف على الوجوه في الصور باستخدام الشبكات العصبية العميقة",
+                answer: "DL",
+                reason: "لأن تمييز ملامح الوجه في الصور المعقدة يحتاج إلى شبكات عصبية متعددة الطبقات (Deep Learning)."
+            },
+            {
+                text: "ChatGPT لكتابة المقالات والقصص وتوليد الأكواد البرمجية",
+                answer: "GenAI",
+                reason: "لأنه يولّد محتوى نصياً وبرمجياً جديداً بالكامل اعتماداً على نماذج لغوية ضخمة."
+            },
+            {
+                text: "فلتر البريد العشوائي (Spam Filter) الذي يفرز الرسائل المزعجة",
+                answer: "ML",
+                reason: "يتعلم من آلاف الرسائل المصنفة سابقاً ليميز تلقائياً بين الرسائل العادية والمزعجة."
+            },
+            {
+                text: "توليد صور فنية مذهلة بالذكاء الاصطناعي من وصف نصي",
+                answer: "GenAI",
+                reason: "لأنه ينشئ صوراً جديدة وأصلية من الصفر بناءً على تعلم أنماط ملايين الصور."
+            }
+        ];
+
+        const classifierGrid = document.getElementById('classifierGrid');
+        const optionsList = ["AI", "ML", "DL", "GenAI"];
+
+        classifierItems.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = "glass-card rounded-3xl p-6 flex flex-col justify-between gap-4";
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400 font-bold mb-2">
+                        <span class="w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center">${idx + 1}</span>
+                        <span>مثال واقعي</span>
+                    </div>
+                    <h3 class="text-white font-bold text-base sm:text-lg leading-relaxed">${item.text}</h3>
+                </div>
+                <div class="grid grid-cols-4 gap-2" id="cls-btns-${idx}">
+                    ${optionsList.map(opt => `
+                        <button onclick="checkClassifier(${idx}, '${opt}', this)" class="py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-200 font-extrabold text-xs sm:text-sm hover:border-cyan-400 hover:bg-slate-800 transition">
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="cls-feedback-${idx}" class="hidden p-3.5 rounded-2xl text-xs sm:text-sm font-semibold leading-relaxed"></div>
+            `;
+            classifierGrid.appendChild(card);
+        });
+
+        function checkClassifier(idx, chosen, btnEl) {
+            const item = classifierItems[idx];
+            const feedback = document.getElementById(`cls-feedback-${idx}`);
+            const btnContainer = document.getElementById(`cls-btns-${idx}`);
+
+            // Disable buttons in this card
+            Array.from(btnContainer.children).forEach(b => {
+                b.disabled = true;
+                b.classList.add('opacity-50', 'cursor-not-allowed');
+                if (b.textContent.trim() === item.answer) {
+                    b.classList.remove('opacity-50', 'bg-slate-900', 'border-slate-700');
+                    b.classList.add('bg-emerald-500/25', 'border-emerald-400', 'text-emerald-200');
+                }
+            });
+
+            if (chosen === item.answer) {
+                feedback.className = "p-3.5 rounded-2xl text-xs sm:text-sm font-semibold leading-relaxed bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+                feedback.innerHTML = `✅ <strong>إجابة صحيحة (${item.answer})!</strong> ${item.reason}`;
+            } else {
+                btnEl.classList.remove('opacity-50');
+                btnEl.classList.add('bg-rose-500/25', 'border-rose-400', 'text-rose-200');
+                feedback.className = "p-3.5 rounded-2xl text-xs sm:text-sm font-semibold leading-relaxed bg-rose-500/15 border border-rose-500/40 text-rose-300";
+                feedback.innerHTML = `❌ التصنيف الأدق هو <strong>${item.answer}</strong>. ${item.reason}`;
+            }
+        }
+
+        // 3. Interactive Quiz (5 Questions)
+        const quizQuestions = [
+            {
+                q: "ما هو الترتيب الصحيح للتسلسل الهيكلي من الأوسع (الأشمل) إلى الأضيق (الأحدث)؟",
+                options: [
+                    "GenAI ⟶ DL ⟶ ML ⟶ AI",
+                    "AI ⟶ ML ⟶ DL ⟶ GenAI",
+                    "ML ⟶ AI ⟶ GenAI ⟶ DL",
+                    "DL ⟶ ML ⟶ AI ⟶ GenAI"
+                ],
+                correct: 1,
+                explanation: "الذكاء الاصطناعي (AI) هو المظلة الكبرى، يليه تعلم الآلة (ML)، ثم التعلم العميق (DL)، وأخيراً الذكاء الاصطناعي التوليدي (GenAI)."
+            },
+            {
+                q: "أي من المفاهيم التالية يعتمد بشكل أساسي على الشبكات العصبية الاصطناعية متعددة الطبقات؟",
+                options: [
+                    "البرمجة التقليدية فقط",
+                    "الشطرنج القائم على القواعد",
+                    "التعلم العميق (Deep Learning)",
+                    "جداول البيانات"
+                ],
+                correct: 2,
+                explanation: "التعلم العميق (DL) هو فرع من تعلم الآلة يعتمد على شبكات عصبية عميقة تحاكي الدماغ البشري."
+            },
+            {
+                q: "ما الذي يميز الذكاء الاصطناعي التوليدي (GenAI) عن الأنظمة السابقة؟",
+                options: [
+                    "يقتصر على تصنيف البريد الإلكتروني فقط",
+                    "قدرته على إنشاء محتوى جديد كلياً (نصوص، صور، صوت)",
+                    "لا يحتاج إلى أي بيانات أو طاقة حاسوبية",
+                    "يعمل فقط دون اتصال بالإنترنت"
+                ],
+                correct: 1,
+                explanation: "يمتاز GenAI بقدرته على توليد محتوى أصلي وجديد وليس مجرد تحليل أو تصنيف بيانات قديمة."
+            },
+            {
+                q: "أي طبقة تستهلك عادةً أكبر حجم من البيانات وأعلى قوة حاسوبية (GPUs) للتدريب؟",
+                options: [
+                    "الذكاء الاصطناعي التوليدي (GenAI)",
+                    "أنظمة القواعد البسيطة (If-Then)",
+                    "برامج الآلة الحاسبة",
+                    "محررات النصوص"
+                ],
+                correct: 0,
+                explanation: "النماذج التوليدية الضخمة (GenAI) تتدرب على مليارات الملفات وتتطلب قوة حاسوبية فائقة."
+            },
+            {
+                q: "يُعد نظام توصية الفيديوهات في YouTube أو الأفلام في Netflix مثالاً كلاسيكياً على:",
+                options: [
+                    "تعلم الآلة (ML)",
+                    "الأجهزة المادية (Hardware)",
+                    "الطباعة ثلاثية الأبعاد",
+                    "الشبكات السلكية"
+                ],
+                correct: 0,
+                explanation: "تعتمد أنظمة التوصية على خوارزميات تعلم الآلة لتحليل سلوك المستخدم والتنبؤ بتفضيلاته."
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const qObj = quizQuestions[currentQ];
+            document.getElementById('quizProgress').textContent = `السؤال ${currentQ + 1} من ${quizQuestions.length}`;
+            document.getElementById('questionText').textContent = qObj.q;
+            document.getElementById('feedbackBox').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-right p-4 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-200 font-semibold text-sm sm:text-base hover:border-cyan-400 hover:bg-slate-800 transition flex items-center justify-between";
+                btn.innerHTML = `<span>${opt}</span><i class="fa-regular fa-circle text-slate-500"></i>`;
+                btn.onclick = () => selectAnswer(idx, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIdx, btnElement) {
+            if (answered) return;
+            answered = true;
+            const qObj = quizQuestions[currentQ];
+            const feedback = document.getElementById('feedbackBox');
+            const buttons = document.getElementById('optionsContainer').children;
+
+            if (selectedIdx === qObj.correct) {
+                score++;
+                btnElement.className = "w-full text-right p-4 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-200 font-bold text-sm sm:text-base flex items-center justify-between";
+                btnElement.innerHTML = `<span>${qObj.options[selectedIdx]}</span><i class="fa-solid fa-circle-check text-emerald-400"></i>`;
+                feedback.className = "mt-5 p-4 rounded-2xl text-sm font-semibold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+                feedback.textContent = "✅ أحسنت! " + qObj.explanation;
+            } else {
+                btnElement.className = "w-full text-right p-4 rounded-xl bg-rose-500/20 border border-rose-400 text-rose-200 font-bold text-sm sm:text-base flex items-center justify-between";
+                btnElement.innerHTML = `<span>${qObj.options[selectedIdx]}</span><i class="fa-solid fa-circle-xmark text-rose-400"></i>`;
+                buttons[qObj.correct].className = "w-full text-right p-4 rounded-xl bg-emerald-500/15 border border-emerald-400 text-emerald-200 font-bold text-sm sm:text-base flex items-center justify-between";
+                feedback.className = "mt-5 p-4 rounded-2xl text-sm font-semibold bg-rose-500/15 border border-rose-500/40 text-rose-300";
+                feedback.textContent = "❌ إجابة غير صحيحة. " + qObj.explanation;
+            }
+
+            document.getElementById('quizScoreBadge').textContent = `النتيجة: ${score} / ${quizQuestions.length}`;
+            document.getElementById('nextBtn').classList.remove('hidden');
+            if (currentQ === quizQuestions.length - 1) {
+                document.getElementById('nextBtn').innerHTML = 'عرض النتيجة النهائية <i class="fa-solid fa-trophy mr-2"></i>';
+            }
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                document.getElementById('quizContent').classList.add('hidden');
+                document.getElementById('quizResult').classList.remove('hidden');
+                document.getElementById('finalScoreText').textContent = `حصلت على ${score} من ${quizQuestions.length}`;
+            }
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            score = 0;
+            document.getElementById('quizScoreBadge').textContent = `النتيجة: 0 / ${quizQuestions.length}`;
+            document.getElementById('quizContent').classList.remove('hidden');
+            document.getElementById('quizResult').classList.add('hidden');
+            document.getElementById('nextBtn').innerHTML = 'السؤال التالي <i class="fa-solid fa-arrow-left mr-2"></i>';
+            loadQuestion();
+        }
+
+        loadQuestion();
+    </script>
+</body>
+</html>
